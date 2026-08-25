@@ -11,6 +11,21 @@ Comprehensive single-cell RNA sequencing (snRNA-seq) analysis pipeline for Parki
 
 ---
 
+## Research Context
+
+This pipeline aims to reproduce the findings of:
+
+> **Pappu et al., *Scientific Reports* 15, 2025** — [10.1038/s41598-025-09417-w](https://doi.org/10.1038/s41598-025-09417-w)
+
+The study analyzed 426,886 nuclei from substantia nigra snRNA-seq data (GSE184950), identifying **nine distinct cell types** (neurons, astrocytes, microglia, oligodendrocytes, etc.). Key findings reproduced by this pipeline:
+
+- **18 common DEGs** across neuronal and glial cell types enriched for Parkinson's disease pathways
+- **6 hub genes** (HSPA1A, DNAJB1, BAG3, SYN1, CALB2, NEFL) identified via PPI network analysis
+- **Top TF regulators** (SP1, ABL1, AHR, CREB1) revealed through TRRUST GRN analysis
+- **3 candidate repurposed drugs** (Celastrol, Withaferin A, Apomorphine) with favorable drug-likeness profiles
+
+The pipeline implements the full computational workflow: data download → QC → doublet removal → scVI integration → cell typing → pseudobulk DE → enrichment → PPI → GRN → drug-likeness → report.
+
 ## Pipeline
 
 1. **Load (GEO)** — Download and parse series matrix + RAW tar
